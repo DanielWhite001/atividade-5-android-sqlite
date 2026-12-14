@@ -23,7 +23,8 @@ jobs:
           sudo chown "$USER" /dev/kvm
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           IMG="system-images;android-34;google_apis;x86_64"
-          "$SDK/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "emulator" "$IMG"
+          "$SDK/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "platform-tools" "emulator" "$IMG"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
           mkdir -p "$ANDROID_AVD_HOME"
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
@@ -33,6 +34,7 @@ jobs:
           echo hw.keyboard=yes >> "$AVD/config.ini"
       - name: Compilar e executar os testes
         run: |
+          adb version
           adb start-server
           "$ANDROID_HOME/emulator/emulator" -avd agenda -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
           trap 'tail -40 "$RUNNER_TEMP/emulator.log"' ERR
