@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:focusableInTouchMode="true">
+
+    <TextView style="@style/Titulo" android:layout_marginBottom="16dp"
+        android:gravity="center_vertical" android:drawablePadding="12dp"
+        android:text="@string/agenda" android:textSize="28sp"
+        app:drawableStartCompat="@drawable/ic_agenda"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/cartao" android:orientation="vertical" android:padding="16dp">
+        <TextView style="@style/Titulo" android:text="@string/novo"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoNome" style="@style/Campo" android:hint="@string/nome">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNome" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textPersonName|textCapWords" android:imeOptions="actionNext"
+                android:maxLength="120" android:autofillHints="personName" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoTelefone" style="@style/Campo" android:hint="@string/telefone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTelefone" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone" android:imeOptions="actionDone"
+                android:autofillHints="phone" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSalvar"
+            android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp"
+            android:text="@string/salvar" android:textSize="16sp" android:textAllCaps="false"
+            app:cornerRadius="12dp" app:icon="@drawable/ic_mais" app:iconGravity="textStart"/>
+    </LinearLayout>
+</LinearLayout>

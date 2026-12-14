@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Agenda de clientes</string>
+    <string name="agenda">Minha agenda</string>
+    <string name="novo">Novo cliente</string>
+    <string name="nome">Nome completo</string>
+    <string name="telefone">Telefone com DDD</string>
+    <string name="salvar">Salvar cliente</string>
+    <string name="clientes">Clientes</string>
+    <string name="vazio">Nenhum cliente cadastrado.\nSalve o primeiro contato acima.</string>
+    <string name="salvo">Cliente salvo</string>
+    <string name="erro_gravar">Não foi possível salvar. Verifique o espaço disponível e tente novamente.</string>
+    <string name="erro_ler">Não foi possível abrir a lista. Tente novamente.</string>
+    <string name="tentar">Tentar novamente</string>
+</resources>
