@@ -84,8 +84,8 @@ try:
         shell("input", "text", nome.replace(" ", "%s"))
         tocar("etTelefone")
         shell("input", "text", numero)
-        if "mInputShown=true" in shell("dumpsys", "input_method"):
-            shell("input", "keyevent", "KEYCODE_BACK")
+        # O formulário cabe acima do teclado. Voltar encerraria a atividade
+        # quando o emulador estiver usando o teclado físico.
         tocar("btnSalvar")
         time.sleep(2.8)
         clientes[nome] = f"({numero[:2]}) {numero[2:-4]}-{numero[-4:]}"
@@ -104,7 +104,7 @@ try:
     conferir()
     capturar("reabertura")
 except Exception:
-    print([(n.get("resource-id"), n.get("text")) for n in tela().iter()
-           if n.get("package") == PACOTE])
+    print([(n.get("package"), n.get("resource-id"), n.get("text"))
+           for n in tela().iter()][:50])
     print(shell("logcat", "-d", "-b", "crash")[-2000:])
     raise

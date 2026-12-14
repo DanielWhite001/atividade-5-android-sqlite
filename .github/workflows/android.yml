@@ -45,6 +45,7 @@ jobs:
           adb shell wm size 1080x2220
           adb shell wm density 400
           adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell settings put secure autofill_service null
           adb shell settings put system accelerometer_rotation 0
           for key in window_animation_scale transition_animation_scale animator_duration_scale; do
             adb shell settings put global "$key" 0
