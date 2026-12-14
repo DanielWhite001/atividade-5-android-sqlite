@@ -24,9 +24,13 @@ jobs:
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           IMG="system-images;android-34;google_apis;x86_64"
           "$SDK/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "emulator" "$IMG"
-          echo no | "$SDK/avdmanager" create avd -f -n agenda -k "$IMG" -d pixel_5
-          sed -i '/^hw.keyboard *=/d' ~/.android/avd/agenda.avd/config.ini
-          echo hw.keyboard=yes >> ~/.android/avd/agenda.avd/config.ini
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          AVD="$ANDROID_AVD_HOME/agenda.avd"
+          echo no | "$SDK/avdmanager" create avd -f -n agenda -k "$IMG" -d pixel_5 -p "$AVD"
+          sed -i '/^hw.keyboard *=/d' "$AVD/config.ini"
+          echo hw.keyboard=yes >> "$AVD/config.ini"
       - name: Compilar e executar os testes
         run: |
           adb start-server
