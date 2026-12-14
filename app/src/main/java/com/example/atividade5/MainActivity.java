@@ -1,5 +1,6 @@
 package com.example.atividade5;
 
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -20,7 +21,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.Collections;
 
 public class MainActivity extends AppCompatActivity {
-    private final ClienteRepositorio repo = new ClienteRepositorio();
+    private ClienteDao dao;
     private ClienteAdapter adapter;
     private EditText nome, telefone;
     private TextInputLayout campoNome, campoTelefone;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(estado);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+        dao = new ClienteDao(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets area = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.ime() | WindowInsetsCompat.Type.displayCutout());
@@ -48,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
         lista.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ClienteAdapter(Collections.emptyList());
         lista.setAdapter(adapter);
+        findViewById(R.id.btnTentar).setOnClickListener(v -> atualizarLista());
         findViewById(R.id.btnSalvar).setOnClickListener(v -> salvar());
         telefone.setOnEditorActionListener((v, acao, evento) -> {
             if (acao != EditorInfo.IME_ACTION_DONE) return false;
@@ -64,10 +67,13 @@ public class MainActivity extends AppCompatActivity {
         campoTelefone.setError(null);
         try {
             ClienteValidador.validar(nomeDigitado, numero);
-            repo.adicionar(nomeDigitado, numero);
+            dao.adicionar(nomeDigitado, numero);
         } catch (DadosInvalidosException erro) {
             TextInputLayout campo = nomeDigitado.isEmpty() ? campoNome : campoTelefone;
             campo.setError(erro.getMessage());
+            return;
+        } catch (SQLiteException erro) {
+            Toast.makeText(this, R.string.erro_gravar, Toast.LENGTH_LONG).show();
             return;
         }
         nome.setText("");
@@ -80,8 +86,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void atualizarLista() {
-        adapter.atualizar(repo.listar());
-        total.setText(String.valueOf(adapter.getItemCount()));
-        vazio.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+        View tentar = findViewById(R.id.btnTentar);
+        try {
+            adapter.atualizar(dao.listar());
+            total.setText(String.valueOf(adapter.getItemCount()));
+            total.setVisibility(View.VISIBLE);
+            vazio.setText(R.string.vazio);
+            vazio.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+            tentar.setVisibility(View.GONE);
+        } catch (SQLiteException erro) {
+            total.setVisibility(View.GONE);
+            vazio.setText(R.string.erro_ler);
+            vazio.setVisibility(View.VISIBLE);
+            tentar.setVisibility(View.VISIBLE);
+        }
     }
 }
